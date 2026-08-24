@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 послания</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f2ea;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3d3028;
+  }
+  .card {
+    width: min(90vw, 720px);
+    min-height: 420px;
+    padding: 48px 42px;
+    background: #fffdf9;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(70, 50, 35, .12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .number {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .55;
+    margin-bottom: 28px;
+  }
+  .message {
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.5;
+    margin: auto 0;
+  }
+  .controls {
+    margin-top: 36px;
+  }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 30px;
+    background: #3d3028;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform .15s, opacity .15s;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:disabled { opacity: .45; cursor: default; transform: none; }
+  .hint {
+    margin-top: 12px;
+    font: 13px Arial, sans-serif;
+    opacity: .45;
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div>
+      <div class="number" id="number">Послание 1 от 10</div>
+      <div class="message" id="message"></div>
+    </div>
+    <div class="controls">
+      <button id="next" type="button">Напред →</button>
+      <div class="hint" id="hint">Натисни бутона, за да продължиш</div>
+    </div>
+  </main>
+
+<script>
+const messages = [
+  `Като Слънцето и Луната, не винаги сме близо един до друг, но когато се срещнем, нещо в мен засиява.`,
+  `Затъмнение не се вижда всеки ден, а да го преживееш заедно с човек, когото цениш, го прави още по-специално.`,
+  `Много ми хареса да гледам звездите с теб. Благодаря ти, че дойде с мен.`,
+  `Възстановка от момента, в който се запознахме, под формата на първа среща. Надявам се да ти е харесало.`,
+  `Доста си подобрила в хокея на маса, но следващите пъти няма да ти го оставя толкова лесно.`,
+  `GG, заслужаваш наградата. Радвам се, че успях да те накарам да се усмихнеш.`,
+  `Може би толкова обикаляне изисква усилия, но когато вървя до теб, получавам сили и всичко става по-забавно.`,
+  `Честно казано, справи се много добре, дори и да трябваше да ти дам още малко улики. Така че, браво! Денят настъпи.`,
+  `Надявам се тези моменти да се превърнат в красиви спомени за теб. Благодаря ти, че искаш да споделяш времето си с мен, че се отнасяш толкова добре към мен и че винаги се грижиш за мен.`,
+  `Истината е, че ми е много приятно да прекарвам време с теб и искам да продължим да създаваме още много такива спомени заедно, така че…<br><br>(Отвори кутията във формата на сърце.)`
+];
+
+let current = 0;
+const messageEl = document.getElementById("message");
+const numberEl = document.getElementById("number");
+const nextBtn = document.getElementById("next");
+const hintEl = document.getElementById("hint");
+
+function render() {
+  messageEl.innerHTML = messages[current];
+  numberEl.textContent = `Послание ${current + 1} от ${messages.length}`;
+  const last = current === messages.length - 1;
+  nextBtn.disabled = last;
+  nextBtn.textContent = last ? "Край ❤️" : "Напред →";
+  hintEl.textContent = last ? "Това е последното послание" : "Натисни бутона, за да продължиш";
+}
+
+nextBtn.addEventListener("click", () => {
+  if (current < messages.length - 1) {
+    current++;
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
